@@ -4,9 +4,9 @@ import { dailyArrivals } from '../../data/dailyArrivals';
 import { toastCenter } from '../../utils/toastCenter';
 
 const INITIAL_COUNT = 8;               // показываем сразу
-const FIRST_EXACT_COUNT = 3;           // первые грузы — ровно каждые 10 секунд
-const BASE_STEP_MS = 10000;            // базовый интервал появления (в 2 раза медленнее)
-const RAND_STEP_MS = 10000;            // + случайная добавка до 10 секунд
+const FIRST_EXACT_COUNT = 3;           // первые грузы — ровно каждые 40 секунд
+const BASE_STEP_MS = 40000;            // базовый интервал появления (в 4 раза медленнее)
+const RAND_STEP_MS = 40000;            // + случайная добавка до 40 секунд
 const SKELETON_MS = 1300;              // сколько «прорисовывается» скелетон
 
 // Накопительные моменты появления: первые FIRST_EXACT_COUNT грузов — ровно
