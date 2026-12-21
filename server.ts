@@ -289,7 +289,6 @@ async function startServer() {
   ].join('\n');
 
   function buildSitemapXml(): string {
-    const lastmod = new Date().toISOString().slice(0, 10);
     const urls: string[] = [];
     const added = new Set<string>();
     const push = (loc: string, priority?: string) => {
@@ -298,7 +297,6 @@ async function startServer() {
       urls.push(
         '  <url>' +
           `<loc>${SITE_URL}${loc}</loc>` +
-          `<lastmod>${lastmod}</lastmod>` +
           (priority ? `<priority>${priority}</priority>` : '') +
           '</url>'
       );
@@ -319,6 +317,7 @@ async function startServer() {
 
   const llmsTxt = [
     '# Express Today',
+    `- [Документы поставки](${SITE_URL}/dokumenty-soprovozhdayushchie-postavku-gruzov): УПД, ДТ и документы по договору ТЭУ.`,
     '',
     '> Официальная доставка и выкуп товаров из Китая в Россию под ключ: 1688, Taobao, Alibaba, POIZON, склад в Гуанчжоу, таможенное оформление, полный пакет документов (белая схема ВЭД, Честный Знак, фулфилмент для маркетплейсов). Работаем с 2015 года, собственная компания в КНР (佛山星科拓贸易有限公司, г. Фошань).',
     '',
@@ -407,13 +406,55 @@ async function startServer() {
     const distPath = path.join(process.cwd(), 'dist');
     const prerenderDir = path.join(process.cwd(), 'prerendered');
 
-    // Поисковые и AI-боты, которым отдаём пререндеренные HTML-снапшоты
-    const BOT_UA =
-      /googlebot|google-extended|bingbot|yandex|baiduspider|duckduckbot|facebookexternalhit|twitterbot|linkedinbot|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|claude-searchbot|anthropic-ai|bytespider|amazonbot|applebot|petalbot|mj12bot|ahrefsbot|semrushbot|ccbot|ia_archiver|slurp/i;
+    // Current Vite entry (tracking and hashed assets) + offline React markup, for all clients.
+    const esc = (s: string) => escapeHtml(s).replace(/"/g, '&quot;');
+    const templates = new Map<string,string>();
+    // Never reuse legacy full-page snapshots: both their content and asset URLs can be stale.
+    const headings: Record<string, string> = {
+      '/': 'Официальный импорт из Китая для бизнеса',
+      '/tnved': 'ТН ВЭД — подбор кода и расчёт пошлины и НДС',
+      '/karta-sajta': 'Карта сайта',
+    };
+    function fallbackRoot(route: string) {
+      const entry = SEO_ROUTES[route];
+      const paths = route === '/karta-sajta'
+        ? Object.keys(SEO_ROUTES).filter(p => {
+            const page = SEO_ROUTES[p];
+            return page.sitemap !== false && page.robots !== 'noindex' && (!page.canonical || page.canonical === p);
+          })
+        : ['/', '/dostavka', '/tnved', '/kontakti', '/karta-sajta'];
+      const links = paths.filter(p => p !== route).map(p =>
+        `<li><a href="${esc(p)}">${esc(headings[p] || SEO_ROUTES[p].title)}</a></li>`
+      ).join('');
+      return `<main><h1>${esc(headings[route] || entry.title)}</h1><p>${esc(entry.description)}</p><nav><ul>${links}</ul></nav></main>`;
+    }
+    function initialPage(route: string) {
+      const entry = SEO_ROUTES[route];
+      const file = route === '/tnved' || route === '/tnved3' ? route.slice(1) : 'index';
+      if (!templates.has(file)) templates.set(file, fs.readFileSync(path.join(distPath, file + '.html'), 'utf8'));
+      const canonical = SITE_URL + (entry.canonical || route);
+      let html = templates.get(file)!
+        .replace(/<title>.*?<\/title>/, () => `<title>${esc(entry.title)}</title>`)
+        .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${esc(canonical)}" />`)
+        .replace(/(<meta (?:name|property)="(?:og:|twitter:)?(title|description|url)" content=")[^"]*/g,
+          (_, prefix, key) => prefix + esc(key === 'url' ? canonical : key === 'title' ? entry.title : entry.description));
+      if (entry.robots) html = html.replace('</head>', `<meta name="robots" content="${esc(entry.robots)}" /></head>`);
+      const fragment = path.join(prerenderDir, (route.slice(1) || 'index') + '.root.html');
+      let body = '';
+      try {
+        body = fs.readFileSync(fragment, 'utf8').trim();
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code !== 'ENOENT') console.warn('Cannot read root fragment:', route);
+      }
+      if (!body) body = fallbackRoot(route);
+      return html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    }
 
     // Хэшированные ассеты кэшируем навсегда, остальное — revalidate
-    app.use(
+    app.get(
+      /(?:\.(?:js|mjs|css|svg|ico|png|jpe?g|gif|webp|avif|mp4|webm|woff2?|ttf|otf|webmanifest)|^\/yandex_[a-f0-9]+\.html)$/i,
       express.static(distPath, {
+        index: false,
         setHeaders: (res, filePath) => {
           if (filePath.includes(`${path.sep}assets${path.sep}`)) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -424,17 +465,13 @@ async function startServer() {
       })
     );
 
-    app.get('/tnved', (_req, res) => {
-      res.sendFile(path.join(distPath, 'tnved.html'));
-    });
-    app.get('/tnved3', (_req, res) => {
-      res.sendFile(path.join(distPath, 'tnved3.html'));
-    });
+
 
     // SEO-файлы
     app.get('/robots.txt', (_req, res) => {
       res.type('text/plain; charset=utf-8').send(robotsTxt);
     });
+    app.get('/sitemap-feeds.xml', (_req, res) => { res.redirect(301, SITE_URL + '/sitemap.xml'); });
     app.get('/sitemap.xml', (_req, res) => {
       res.type('application/xml; charset=utf-8').send(buildSitemapXml());
     });
@@ -456,21 +493,15 @@ async function startServer() {
       return KNOWN_PREFIXES.some((pre) => p.startsWith(pre));
     };
 
-    // SPA-fallback: ботам отдаём пререндер (если есть), неизвестным URL — честный 404
+    // Unknown paths still return HTTP 404.
     app.get('*', (req, res) => {
       const p = req.path;
       if (p.startsWith('/api')) {
         return res.status(404).json({ error: 'Not found' });
       }
-      const ua = String(req.headers['user-agent'] || '');
-      const wantPrerender = BOT_UA.test(ua) || req.query.__prerender !== undefined;
-      if (wantPrerender) {
-        const rel = p === '/' ? 'index.html' : p.replace(/^\/+/, '').replace(/\/+$/, '') + '.html';
-        const snap = path.join(prerenderDir, rel);
-        if (fs.existsSync(snap) && !fs.statSync(snap).isDirectory()) {
-          res.setHeader('Vary', 'User-Agent');
-          return res.status(200).sendFile(snap);
-        }
+      const route = p.replace(/\/+$/, '') || '/';
+      if (Object.hasOwn(SEO_ROUTES, route)) {
+        return res.set('Cache-Control', 'no-cache').type('html').send(initialPage(route));
       }
       if (!isKnownPath(p)) {
         res.status(404);

@@ -31,7 +31,7 @@ const GROUPS: SitemapGroup[] = [
       { href: '/dostavka-poezdom-iz-kitaja', title: 'ЖД доставка', desc: '16–30 дней, контейнерные поезда через Забайкальск и Достык' },
       { href: '/express-dostavka-iz-kitaia', title: 'Экспресс-доставка', desc: 'Максимально быстрые сроки для срочных партий' },
       { href: '/kargo-dostavka-iz-kitaia', title: 'Карго (сборные грузы)', desc: 'Сборные отправки малыми партиями по сниженным тарифам' },
-      { href: '/belaya-dostavka', title: 'Официальная «белая» доставка', desc: 'ВЭД под ключ: ДТ (ГТД), УПД с НДС 20%' },
+      { href: '/belaya-dostavka', title: 'Официальная «белая» доставка', desc: 'ВЭД под ключ: ДТ (ГТД), УПД с НДС' },
       { href: '/dostavka-kontejnera-iz-kitaja', title: 'Контейнеры 20ft / 40ft', desc: 'Полные контейнеры и доставка крупногабаритного оборудования' },
       { href: '/raschet-stoimosti-dostavki-gruza-iz-kitaja', title: 'Калькулятор стоимости', desc: 'Расчёт ориентировочной стоимости перевозки онлайн' },
       { href: '/online-tariffs', title: 'Онлайн-тарифы', desc: 'Действующие ставки по каналам доставки' },

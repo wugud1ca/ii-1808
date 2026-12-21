@@ -15,7 +15,7 @@ export interface TnvedProductItem {
     unitLabel: string;
   };
   dutyText: string;
-  vatPercent: number; // 20 or 10
+  vatPercent: number; // справочная ставка; в расчёте используются данные ТКС
   vatNote?: string;
   exciseText?: string;
   customsRiskPerKgUsd: number; // Индикативный профиль риска (ИПР) $/кг
@@ -91,7 +91,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Одежда и текстиль',
     importDutyPercent: 10,
     dutyText: '10% (базовая ставка ЕТТ)',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 14.5,
     chestnyZnak: {
       required: true,
@@ -113,7 +113,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
       },
     ],
     keywords: ['футболка', 'футболки', 'майка', 'поло', 'хлопок', 'трикотаж', 'одежда', '6109'],
-    tips: 'Для детских футболок действует ТР ТС 007/2011 (Сертификат соответствия СС) и льготный НДС 10% вместо 20%.',
+    tips: 'Для детских футболок действует ТР ТС 007/2011 (Сертификат соответствия СС) и возможность применения НДС 10% при соблюдении условий.',
   },
   {
     code: '6110209900',
@@ -122,7 +122,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Одежда и текстиль',
     importDutyPercent: 10,
     dutyText: '10%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 16.0,
     chestnyZnak: {
       required: true,
@@ -153,7 +153,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Одежда и текстиль',
     importDutyPercent: 10,
     dutyText: '10%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 22.0,
     chestnyZnak: {
       required: true,
@@ -184,7 +184,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Одежда и текстиль',
     importDutyPercent: 10,
     dutyText: '10%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 15.0,
     chestnyZnak: {
       required: true,
@@ -215,7 +215,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Одежда и текстиль',
     importDutyPercent: 10,
     dutyText: '10%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 8.5,
     chestnyZnak: {
       required: true,
@@ -249,7 +249,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     importDutyPercent: 5,
     importDutySpecific: { rateEur: 0.18, unit: 'pair', unitLabel: 'пар' },
     dutyText: '5%, но не менее 0.18 € за пару (комбинированная ставка)',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 18.0,
     chestnyZnak: {
       required: true,
@@ -281,7 +281,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     importDutyPercent: 5,
     importDutySpecific: { rateEur: 0.28, unit: 'pair', unitLabel: 'пар' },
     dutyText: '5%, но не менее 0.28 € за пару',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 32.0,
     chestnyZnak: {
       required: true,
@@ -313,7 +313,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     importDutyPercent: 5,
     importDutySpecific: { rateEur: 0.18, unit: 'pair', unitLabel: 'пар' },
     dutyText: '5%, но не менее 0.18 € за пару',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 7.5,
     chestnyZnak: {
       required: true,
@@ -346,7 +346,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Электроника и гаджеты',
     importDutyPercent: 0,
     dutyText: '0% (беспошлинный ввоз в ЕАЭС)',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 280.0,
     chestnyZnak: {
       required: false,
@@ -377,7 +377,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
       },
     ],
     keywords: ['смартфон', 'телефон', 'iphone', 'xiaomi', 'android', 'сотовый', '8517'],
-    tips: 'Пошлина 0%, платится только НДС 20% и таможенный сбор! Если модель уже есть в Едином реестре нотификаций ЕАЭС, делать новую нотификацию не нужно.',
+    tips: 'Пошлина 0%, платится только НДС по применимой ставке и таможенный сбор! Если модель уже есть в Едином реестре нотификаций ЕАЭС, делать новую нотификацию не нужно.',
   },
   {
     code: '8518300000',
@@ -386,7 +386,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Электроника и гаджеты',
     importDutyPercent: 0,
     dutyText: '0% (беспошлинно)',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 65.0,
     chestnyZnak: {
       required: false,
@@ -426,7 +426,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Электроника и гаджеты',
     importDutyPercent: 0,
     dutyText: '0%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 18.0,
     chestnyZnak: {
       required: false,
@@ -457,7 +457,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Электроника и гаджеты',
     importDutyPercent: 0,
     dutyText: '0%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 25.0,
     chestnyZnak: {
       required: false,
@@ -497,7 +497,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Электроника и гаджеты',
     importDutyPercent: 0,
     dutyText: '0%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 35.0,
     chestnyZnak: {
       required: false,
@@ -530,7 +530,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Косметика и парфюмерия',
     importDutyPercent: 6.5,
     dutyText: '6.5%',
-    vatPercent: 20,
+    vatPercent: 22,
     exciseText: 'Подакцизный товар при содержании этилового спирта свыше 9% (кроме внесенных в перечень необлагаемой парфюмерии)',
     customsRiskPerKgUsd: 40.0,
     chestnyZnak: {
@@ -562,7 +562,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Косметика и парфюмерия',
     importDutyPercent: 6.5,
     dutyText: '6.5%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 18.0,
     chestnyZnak: {
       required: false,
@@ -604,7 +604,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Мебель и интерьер',
     importDutyPercent: 9.3,
     dutyText: '9.3%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 6.5,
     chestnyZnak: {
       required: false,
@@ -635,7 +635,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Мебель и интерьер',
     importDutyPercent: 9.1,
     dutyText: '9.1%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 4.8,
     chestnyZnak: {
       required: false,
@@ -666,7 +666,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Мебель и интерьер',
     importDutyPercent: 0,
     dutyText: '0%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 14.0,
     chestnyZnak: {
       required: false,
@@ -697,7 +697,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
       },
     ],
     keywords: ['люстра', 'светильник', 'led', 'лампа', 'бра', 'потолочный светильник', 'светодиоды', '9405'],
-    tips: 'Ставка пошлины на многие LED-светильники 0%! Платится только НДС 20% и оформление.',
+    tips: 'Ставка пошлины на многие LED-светильники 0%! Платится только НДС по применимой ставке и оформление.',
   },
 
   // --- ИГРУШКИ И ДЕТСКИЕ ТОВАРЫ (Группа 95) ---
@@ -774,7 +774,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Автозапчасти',
     importDutyPercent: 5,
     dutyText: '5%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 8.0,
     chestnyZnak: {
       required: false,
@@ -805,7 +805,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Автозапчасти',
     importDutyPercent: 0,
     dutyText: '0%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 11.0,
     chestnyZnak: {
       required: false,
@@ -838,7 +838,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Товары для дома и посуда',
     importDutyPercent: 11.5,
     dutyText: '11.5%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 9.5,
     chestnyZnak: {
       required: false,
@@ -869,7 +869,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Товары для дома и посуда',
     importDutyPercent: 10,
     dutyText: '10%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 7.0,
     chestnyZnak: {
       required: false,
@@ -902,7 +902,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Оборудование и станки',
     importDutyPercent: 0,
     dutyText: '0% (беспошлинно)',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 45.0,
     chestnyZnak: {
       required: false,
@@ -933,7 +933,7 @@ export const POPULAR_TNVED_PRODUCTS: TnvedProductItem[] = [
     categoryLabel: 'Оборудование и станки',
     importDutyPercent: 5.5,
     dutyText: '5.5%',
-    vatPercent: 20,
+    vatPercent: 22,
     customsRiskPerKgUsd: 13.0,
     chestnyZnak: {
       required: false,
@@ -969,7 +969,7 @@ export const TNVED_FAQ: FaqItem[] = [
   {
     category: 'tnved',
     question: 'Что такое код ТН ВЭД ЕАЭС и почему он так важен?',
-    answer: 'ТН ВЭД (Товарная номенклатура внешнеэкономической деятельности) — это 10-значный числовой классификатор, по которому таможня определяет: ставку ввозной пошлины (от 0% до 20%), ставку НДС (10% или 20%), обязательность маркировки «Честный ЗНАК», а также необходимость предоставления Сертификата (СС) или Декларации (ДС). Неправильный выбор кода грозит пересчетом платежей, штрафами по ст. 16.2 КоАП РФ и задержкой выпуска на СВХ.',
+    answer: 'ТН ВЭД (Товарная номенклатура внешнеэкономической деятельности) — это 10-значный числовой классификатор, по которому таможня определяет: ставку ввозной пошлины (от 0% до 20%), ставку НДС с учётом льгот, обязательность маркировки «Честный ЗНАК», а также необходимость предоставления Сертификата (СС) или Декларации (ДС). Неправильный выбор кода грозит пересчетом платежей, штрафами по ст. 16.2 КоАП РФ и задержкой выпуска на СВХ.',
   },
   {
     category: 'tnved',
@@ -1004,6 +1004,6 @@ export const TNVED_FAQ: FaqItem[] = [
   {
     category: 'duties',
     question: 'Из чего складываются итоговые таможенные платежи?',
-    answer: 'Итоговая сумма платежей в казну включает: 1) Таможенный сбор за оформление (от 1 067 до 30 000 ₽ по Постановлению № 342); 2) Ввозную таможенную пошлину (от 0% до 20% от таможенной стоимости); 3) Акциз (только для подакцизных товаров, например, моторных масел или табака); 4) Ввозной НДС = (Таможенная стоимость + Пошлина + Акциз) × 20% (или 10% для детских товаров/медицины).',
+    answer: 'Итоговая сумма платежей в казну включает: 1) Таможенный сбор за оформление по действующей шкале; 2) Ввозную таможенную пошлину (от 0% до 20% от таможенной стоимости); 3) Акциз (только для подакцизных товаров, например, моторных масел или табака); 4) Ввозной НДС = (Таможенная стоимость + Пошлина + Акциз) × применимая ставка. Основная ставка в 2026 году — 22%, для отдельных товаров — 10%; возможны освобождения.',
   },
 ];

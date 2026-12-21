@@ -107,7 +107,7 @@ export const CalculationChoiceModal: React.FC<CalculationChoiceModalProps> = ({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Учет НДС 20% или карго</span>
+                  <span>Расчёт НДС по вашему товару</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />

@@ -59,3 +59,17 @@ html.accessibility-mode input:focus-visible {
   outline: 4px solid #f59e0b !important;
   outline-offset: 3px !important;
 }
+
+/* Body copy and form controls remain readable without zooming. */
+.et-home :where(p, label), form :where(input:not([type=checkbox]), textarea, label) {
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#offers [role=tabpanel] { overflow-wrap: anywhere; }
+#offers [role=tabpanel] :where(div, span) { min-width: 0; }
+@media (max-width: 359px) {
+  #offers [role=tabpanel] .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+  #offers [role=tabpanel] .justify-between { flex-wrap: wrap; }
+  #offers [role=tabpanel] .text-3xl { font-size: 1.45rem; }
+}

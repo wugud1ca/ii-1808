@@ -128,24 +128,72 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="space-y-16 lg:space-y-24 pb-12">
+    <div className="et-home space-y-8 sm:space-y-12 lg:space-y-16 pb-12">
       
       {/* Hero Section */}
-      <section className="relative pt-6 pb-12 sm:pt-12 sm:pb-20 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/60">
+      <section className="relative pt-4 pb-5 sm:pt-10 sm:pb-10 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/60">
         
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40"></div>
 
         <div className="max-w-7xl mx-auto px-4 relative z-10 space-y-10">
           
-          <div className="max-w-4xl mx-auto text-center space-y-6">
+          <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6">
             
+
+
+            {/* H1 Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.1]">
+              Официальный импорт из Китая <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-orange-600 to-amber-600">для бизнеса</span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
+              Оставьте ссылку на товар или обсудите инвойс с менеджером. До закупки рассчитаем доставку, пошлину, НДС и себестоимость единицы. Проверим поставщика, оформим ввоз и подготовим документы для бухгалтерии.
+            </p>
+
+            {/* Hero CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button
+                onClick={() => {
+                  onOpenLeadModal('Официальный импорт: расчёт себестоимости');
+                  trackEvent('lead_start', { source: 'hero_primary' });
+                }}
+                className="w-full sm:w-auto bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-orange-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              >
+                <span>Рассчитать поставку</span>
+                <ArrowRight className="w-5 h-5" />
+              </button>
+
+              <a
+                href={withTrackingParams('https://my.express-today.ru/registration')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('cabinet_registration_click', { source: 'hero_typewriter_btn' })}
+                className="w-full sm:w-[310px] h-[58px] bg-slate-900 hover:bg-slate-800 text-white font-bold text-base px-6 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 shrink-0 group border border-slate-800 select-none"
+                title="Регистрация в личном кабинете Express Today"
+              >
+                <span className="flex items-center justify-center min-w-0">
+                  <span className="whitespace-nowrap tracking-tight">{displayText}</span>
+                  <span className="w-[2px] h-4.5 bg-orange-400 ml-1 inline-block animate-pulse shrink-0" aria-hidden="true"></span>
+                </span>
+                <ExternalLink className="w-4 h-4 text-orange-400 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+
+            {showDeliveryProofBlocks && (
+              <a href="#offers" className="inline-flex items-center min-h-11 font-semibold text-blue-800 underline underline-offset-4"
+                onClick={() => trackEvent('commercial_offer_link', { source: 'hero' })}>
+                Посмотреть 4 примера расчёта ↓
+              </a>
+            )}
+
             {/* Eyebrow & Platform Badges */}
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
               {/* Main Service Process Pill with orange dot */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/90 border border-orange-200 text-orange-950 text-xs font-bold uppercase tracking-wider shadow-xs animate-in fade-in duration-300">
                 <span className="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
-                <span>Выкуп · проверка · консолидация · доставка</span>
+                <span>Закупка у поставщиков и на площадках</span>
               </div>
 
               {/* 1688 Badge */}
@@ -199,45 +247,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               </a>
             </div>
 
-            {/* H1 Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.1]">
-              Доставка и выкуп товаров из Китая <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-orange-600 to-amber-600">для бизнеса</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
-              От первой закупки до генерального груза - с заботой персонального менеджера.
-            </p>
-
-            {/* Hero CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <button
-                onClick={() => {
-                  onOpenLeadModal('Рассчитать поставку из первого экрана');
-                  trackEvent('lead_start', { source: 'hero_primary' });
-                }}
-                className="w-full sm:w-auto bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-orange-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-              >
-                <span>Рассчитать поставку</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
-
-              <a
-                href={withTrackingParams('https://my.express-today.ru/registration')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('cabinet_registration_click', { source: 'hero_typewriter_btn' })}
-                className="w-full sm:w-[310px] h-[58px] bg-slate-900 hover:bg-slate-800 text-white font-bold text-base px-6 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 shrink-0 group border border-slate-800 select-none"
-                title="Регистрация в личном кабинете Express Today"
-              >
-                <span className="flex items-center justify-center min-w-0">
-                  <span className="whitespace-nowrap tracking-tight">{displayText}</span>
-                  <span className="w-[2px] h-4.5 bg-orange-400 ml-1 inline-block animate-pulse shrink-0" aria-hidden="true"></span>
-                </span>
-                <ExternalLink className="w-4 h-4 text-orange-400 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            </div>
-
             {/* Trust Block - 4 Interactive Facts */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-6">
               <a
@@ -249,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <FileCheck2 className="w-5 h-5" />
                 </div>
                 <div className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors">Документы поставок</div>
-                <div className="text-sm text-slate-600">Полный пакет, включая ГТД</div>
+                <div className="text-sm text-slate-600">УПД или ДТ по вашему договору</div>
               </a>
 
               <a
@@ -314,6 +323,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         </div>
       </section>
+
+      {showDeliveryProofBlocks && (
+        <div id="offers" className="scroll-mt-24 max-w-7xl mx-auto px-4">
+          <IndividualDeliveryCalculation
+            onOpenLeadModal={onOpenDirectLeadModal || onOpenLeadModal}
+          />
+        </div>
+      )}
+
+      <OfficialLegalEntitySection onOpenLeadModal={onOpenLeadModal} />
 
       {/* Dedicated Video Showcase for LK Consolidation & Shipping */}
       <div id="cabinet-video-showcase" className="max-w-7xl mx-auto px-4">
@@ -390,13 +409,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {showDeliveryProofBlocks && (
-        <div className="max-w-7xl mx-auto px-4">
-          <IndividualDeliveryCalculation
-            onOpenLeadModal={onOpenDirectLeadModal || onOpenLeadModal}
-          />
-        </div>
-      )}
+
 
       {/* How It Works - 6-Step Workflow Schema */}
       <section className="max-w-7xl mx-auto px-4">
@@ -444,7 +457,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* Official Chinese Legal Entity Block ("Мы работаем официально") */}
-      <OfficialLegalEntitySection onOpenLeadModal={onOpenLeadModal} />
+
 
       {/* Core Services Grid */}
       <section className="max-w-7xl mx-auto px-4">

@@ -441,11 +441,10 @@ export const IndividualDeliveryCalculation: React.FC<IndividualDeliveryCalculati
             4 примера коммерческих предложений
           </div>
           <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl">
-            Получите индивидуальный расчёт доставки
+            Сколько стоит единица товара с доставкой
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Ниже — примеры коммерческих предложений по поставкам. Выберите товар, чтобы увидеть характеристики партии,
-            статьи расходов, итоговую стоимость и себестоимость одной единицы.
+            Выберите пример КП. Сравните расходы на закупку, перевозку и оформление, итог по партии и себестоимость единицы.
           </p>
         </header>
 

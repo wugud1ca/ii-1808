@@ -749,7 +749,7 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-emerald-100 space-y-1">
                   <strong className="text-emerald-900 block font-bold">Закрывающие документы:</strong>
-                  <span className="text-slate-600">УПД со статусом «1» (с НДС 20%), номер ГТД в графе 11, сертификаты и паспорт качества.</span>
+                  <span className="text-slate-600">УПД со статусом «1» (с НДС), номер ГТД в графе 11, сертификаты и паспорт качества.</span>
                 </div>
               </div>
             </div>
@@ -894,7 +894,7 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
       step: 5,
       title: 'Оплата товара и НДС при импорте: Финансовая чистота',
       subtitle: 'Прозрачный денежный поток и учет налоговых изменений 2025–2026 гг.',
-      badge: 'НДС 20% & Реформа УСН 60 млн',
+      badge: 'Ввозной НДС и УСН',
       icon: <DollarSign className="w-5 h-5 text-emerald-600" />,
       content: (
         <div className="space-y-4">
@@ -906,10 +906,10 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-xs sm:text-sm">
                 <CreditCard className="w-4 h-4 text-emerald-600" />
-                <span>Ввозной НДС (20%) на таможне</span>
+                <span>НДС при ввозе</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Обязательный платеж, который уплачивается на Единый таможенный счет ФТС до фактического выпуска товара. Рассчитывается от таможенной стоимости груза с учетом пошлины.
+                Основная ставка в 2026 году — 22%. Для отдельных товаров действует ставка 10% или освобождение. Проверяем код ТН ВЭД, описание и подтверждающие документы. В общем случае база — таможенная стоимость, пошлина и акциз (если применим).
               </p>
             </div>
 
@@ -928,10 +928,10 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
           <div className="p-5 rounded-2xl bg-amber-50/90 border border-amber-200 text-slate-900 space-y-2 shadow-xs">
             <div className="flex items-center gap-2 font-black text-amber-950 text-xs sm:text-sm">
               <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
-              <span>Внимание к правилам налоговой реформы 2025–2026 гг.:</span>
+              <span>Что важно при УСН</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pl-7">
-              Для компаний и ИП на УСН обязанность исчисления НДС наступает при достижении порога годового дохода в <strong>60 миллионов рублей</strong>. В зависимости от выбранной налоговой стратегии (льготные спецставки 5%, 7% без права на вычет либо стандартная ставка 20% с полным правом на вычет), ввозной НДС может либо <strong>включаться в себестоимость товара</strong>, либо <strong>приниматься к вычету</strong> для оптимизации налоговой нагрузки.
+              Освобождение от НДС при продаже на УСН само по себе не освобождает от ввозного НДС. Возможность вычета зависит от налогового режима, применяемой ставки и документов. До закупки уточните у бухгалтера, как учитывать НДС в себестоимости.
             </p>
           </div>
         </div>
@@ -1133,7 +1133,7 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
             </div>
             <div className="bg-white/10 backdrop-blur-xs p-4 rounded-2xl border border-white/10 space-y-1">
               <span className="text-emerald-300 font-bold text-xs uppercase tracking-wider block">3. Документарный поток</span>
-              <p className="text-xs text-slate-200">Синхронизация ДТ (ГТД), честных сертификатов ЕАЭС, Честного Знака и УПД с НДС 20%.</p>
+              <p className="text-xs text-slate-200">Синхронизация ДТ (ГТД), честных сертификатов ЕАЭС, Честного Знака и УПД с НДС.</p>
             </div>
           </div>
         </div>
@@ -1252,7 +1252,7 @@ export const WhiteDeliveryAlgorithmSection: React.FC<SectionProps> = ({ onOpenLe
               <span>Налоговый комплаенс 2025–2026</span>
             </div>
             <p className="text-slate-300 text-xs leading-relaxed pl-7">
-              Ввозной НДС 20% учтен с учетом лимита выручки УСН в 60 млн руб. (включение в себестоимость или к вычету).
+              Рассчитываем ввозной НДС по применимой ставке с учётом категории товара и льгот. Отдельно указываем его в смете.
             </p>
           </div>
 

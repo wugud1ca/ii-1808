@@ -108,13 +108,13 @@ test('estimatePayments computes composite duty + VAT', () => {
   assert.equal(calc.breakdown.length, 3);
 });
 
-test('estimatePayments handles percent-only duty', () => {
+for (const rate of [22, 10, 20]) test(`estimatePayments uses card VAT ${rate}% on value plus duty`, () => {
   const raw = chairCard();
-  raw.TNVED.IMP = 5; raw.TNVED.IMP2 = null; raw.TNVED.IMPEDI2 = null; raw.TNVED.IMPSIGN = null; raw.TNVED.NDS = 20;
+  raw.TNVED.IMP = 5; raw.TNVED.IMP2 = null; raw.TNVED.IMPEDI2 = null; raw.TNVED.IMPSIGN = null; raw.TNVED.NDS = rate;
   const calc = estimatePayments(raw, request());
   assert.equal(calc.dutyRub, 5000);
-  assert.equal(calc.vatRub, 21000);
-  assert.equal(calc.totalRub, 26000);
+  assert.equal(calc.vatRub, 1050 * rate);
+  assert.equal(calc.totalRub, 5000 + 1050 * rate);
 });
 
 test('estimatePayments requires the specific-component inputs', () => {

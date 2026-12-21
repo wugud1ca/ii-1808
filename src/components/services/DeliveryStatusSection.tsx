@@ -10,7 +10,7 @@ import {
   UserRoundCheck,
   Info,
 } from 'lucide-react';
-import { DeliveryChart } from '../common/DeliveryChart';
+import { DeliveryChart, deliverySummary } from '../common/DeliveryChart';
 
 interface DeliveryStatusSectionProps {
   onOpenLeadModal: (requestType?: string) => void;
@@ -100,17 +100,9 @@ export const DeliveryStatusSection: React.FC<DeliveryStatusSectionProps> = ({
           ))}
         </div>
 
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
-            <Anchor className="w-5 h-5 text-amber-600 shrink-0" />
-            <span>Порт Новороссийск — временно недоступен</span>
-          </div>
-          <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
-            Грузы, отправленные в направлении Новороссийска,{' '}
-            {testHomeVariant ? 'перегружены в пути и перенаправлены' : 'перегружаются в пути и перенаправляются'}{' '}
-            в Санкт-Петербург. Партии поступают получателям без потерь; если срок по такому отправлению сдвигается —
-            мы заранее уведомляем каждого клиента о новом графике. Остальные направления работают без изменений.
-          </p>
+        <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 text-amber-900">
+          <Anchor className="w-5 h-5 mt-1 shrink-0" />
+          <p>Планируете доставку через Новороссийск? До отправки уточните у логиста доступность линии, стоимость и ближайшую дату выхода судна.</p>
         </div>
       </section>
 
@@ -129,11 +121,8 @@ export const DeliveryStatusSection: React.FC<DeliveryStatusSectionProps> = ({
         </div>
 
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-          Сборные грузы идут и доходят - стабильно. Влияние кризиса конца 2025 года полностью нивелировано:{' '}
-          <strong className="text-slate-900">100% отправлений доставлены</strong> — включая проблемные партии сентября 2025.
-          Средний срок доставки вернулся к докризисному уровню и составляет{' '}
-          <strong className="text-slate-900">21 день</strong>, максимальный срок сейчас — 32 дня вместо пиковых 100 дней
-          в августе 2025.
+          С {deliverySummary.period.split(' — ')[0]} по {deliverySummary.period.split(' — ')[1]} средний срок доставки на графике составлял{' '}
+          <strong className="text-slate-900">{deliverySummary.range} дн.</strong> Это диапазон значений синей линии, а не минимальный и максимальный срок отдельных отправлений. Линии сглажены за 7 дней. Срок для вашей партии зависит от маршрута.
         </p>
 
         <div className="space-y-2">
@@ -178,10 +167,10 @@ export const DeliveryStatusSection: React.FC<DeliveryStatusSectionProps> = ({
                   role="tooltip"
                   className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-3rem)] rounded-2xl border border-slate-200 bg-white p-4 text-xs font-normal leading-relaxed text-slate-600 shadow-xl sm:w-96"
                 >
-                  Максимальный, средний и минимальный срок доставки в днях за период февраль 2025 — август 2026.
+                  Максимальный, средний и минимальный срок доставки в днях за период {deliverySummary.history}.
                   Листайте график по горизонтали, наведите или коснитесь графика, чтобы увидеть точные значения.
                   <span className="mt-2 block border-t border-slate-100 pt-2 text-slate-500">
-                    В графике данные всех отправлений Express Today · 1 окт 2024 — 18 окт 2026 · 691 дней наблюдений ·
+                    В графике данные всех отправлений Express Today · {deliverySummary.history} · дней наблюдений: {deliverySummary.count} ·
                     линии — скользящее среднее за 7 дней
                   </span>
                 </div>
@@ -191,7 +180,7 @@ export const DeliveryStatusSection: React.FC<DeliveryStatusSectionProps> = ({
             <>
               <h3 className="text-base font-bold text-slate-900">Как грузы поступают в Россию</h3>
               <p className="text-xs text-slate-500">
-                Максимальный, средний и минимальный срок доставки в днях за период февраль 2025 — август 2026.
+                Максимальный, средний и минимальный срок доставки в днях за период {deliverySummary.history}.
                 Листайте график по горизонтали, наведите или коснитесь графика, чтобы увидеть точные значения.
               </p>
             </>
