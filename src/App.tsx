@@ -482,6 +482,7 @@ export default function App() {
         onNavigate={handleNavigate}
         showDailyArrivals
         showDeliveryProofBlocks={showDeliveryProofHome}
+        showJourney={currentRoute === '/' && !accessibilityMode}
       />
     );
   };

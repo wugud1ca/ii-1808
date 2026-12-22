@@ -33,6 +33,7 @@ import { DailyArrivalsBlock } from '../common/DailyArrivalsBlock';
 import { ToastCenter } from '../common/ToastCenter';
 import { DeliveryStatusSection } from '../services/DeliveryStatusSection';
 import { IndividualDeliveryCalculation } from '../home/IndividualDeliveryCalculation';
+import { CargoJourney } from '../home/CargoJourney';
 import { trackEvent } from '../../utils/analytics';
 
 const TYPEWRITER_PHRASES = [
@@ -47,6 +48,7 @@ interface HomePageProps {
   onNavigate: (route: string) => void;
   showDailyArrivals?: boolean;
   showDeliveryProofBlocks?: boolean;
+  showJourney?: boolean;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -55,6 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   showDailyArrivals = false,
   showDeliveryProofBlocks = false,
+  showJourney = false,
 }) => {
   const [openFaqId, setOpenFaqId] = useState<string | null>('faq-1');
 
@@ -133,8 +136,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Hero Section */}
       <section className="relative pt-4 pb-5 sm:pt-10 sm:pb-10 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/60">
         
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40"></div>
+        {showJourney ? <CargoJourney /> : (
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40" />
+        )}
 
         <div className="max-w-7xl mx-auto px-4 relative z-10 space-y-10">
           
@@ -186,6 +190,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => trackEvent('commercial_offer_link', { source: 'hero' })}>
                 Посмотреть 4 примера расчёта ↓
               </a>
+            )}
+
+            {showJourney && (
+              <div data-journey-road aria-hidden="true" className="pointer-events-none h-[clamp(142px,19svh,200px)]" />
             )}
 
             {/* Eyebrow & Platform Badges */}
