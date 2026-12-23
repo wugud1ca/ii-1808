@@ -1169,6 +1169,11 @@ export const OnlineTariffSearchPage: React.FC<OnlineTariffSearchPageProps> = ({
         </div>
       </section>
 
+      {/* Сноска-дисклеймер: между калькулятором и его выдачей */}
+      <p className="max-w-7xl mx-auto px-4 pt-4 text-[11px] leading-relaxed text-slate-400">
+        *Данные в выдаче, не является публичной офертой. За точным расчетом обращайтесь к менеджерам компании
+      </p>
+
       {/* =========================================================================
           AVIASALES-STYLE SMOOTH LOADING PROGRESS BAR
           ========================================================================= */}
