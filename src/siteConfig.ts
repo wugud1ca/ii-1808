@@ -29,10 +29,10 @@ export const siteConfig: SiteConfig = {
     chinaCompany: '佛山星科拓贸易有限公司',
   },
   documents: {
-    privacyUrl: 'https://express-today.ru/soglashenie-o-konfidencialnosti-i-polzovatelskoe-soglashenie',
-    offerUrl: 'https://express-today.ru/publichnaya-oferta',
-    referralOfferUrl: 'https://express-today.ru/partnerskoye-referalnoye-soglasheniye-oferta',
-    deliveryOfferUrl: 'https://express-today.ru/oferta-dostavka',
+    privacyUrl: '/soglashenie-o-konfidencialnosti-i-polzovatelskoe-soglashenie',
+    offerUrl: '/publichnaya-oferta',
+    referralOfferUrl: '/partnerskoye-referalnoye-soglasheniye-oferta',
+    deliveryOfferUrl: '/oferta-dostavka',
   },
   social: {
     max: 'https://max.ru/id271700368747_bot',
